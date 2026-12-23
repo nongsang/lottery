@@ -96,19 +96,31 @@ class _LoginPageState extends State<LoginPage> {
                   GestureDetector(
                     onTap: () {
                       // 로그인 되었으면,
-
                       if (_emailController.text == 'email@email.com' &&
                           _passwordController.text == "123456") {
                         // 로또 페이지 이동
-
                         Navigator.push(
                           context,
-
                           MaterialPageRoute(builder: (context) => LottoPage()),
                         );
-                      } else if (_emailController.text != 'email@email.com' ||
+                        // 이메일이 다르면
+                      } else if (_emailController.text != 'email@email.com' &&
+                          _passwordController.text == "123456") {
+                        // 스낵바 출력
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: const Center(child: Text("이메일을 확인하세요")),
+                            duration: const Duration(seconds: 5),
+                          ),
+                        );
+                      } else if (_passwordController.text != "123456" &&
                           _passwordController.text != "123456") {
-                        // 로그인 실패
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: const Center(child: Text("비밀번호를 확인하세요")),
+                            duration: const Duration(seconds: 5),
+                          ),
+                        );
                       }
                     },
                     child: MyContainer(
