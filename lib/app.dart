@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottery/layout.dart';
+import 'package:lottery/screens/lotto_page.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -9,8 +10,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Lotto',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const Layout(title: 'Lotto'),
+      theme: ThemeData(colorSchemeSeed: Colors.blue),
+      home: const LottoPage(),
+      //const Layout(title: 'Lotto'),
     );
   }
 }
