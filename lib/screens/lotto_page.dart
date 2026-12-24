@@ -11,12 +11,12 @@ class LottoPage extends StatefulWidget {
 }
 
 class _LottoPageState extends State<LottoPage> {
-  List<int> pickedNumbers = const [];
+  List<List<int>> listPickedNumbers = [];
   final Random random = Random();
 
-  void _createNumbers() {
+  void _createLottoryNumbers() {
     setState(() {
-      pickedNumbers = randomDraw(random, min: 1, max: 46, count: 6);
+      listPickedNumbers.add(randomDraw(random, min: 1, max: 46, count: 6));
     });
   }
 
@@ -28,14 +28,28 @@ class _LottoPageState extends State<LottoPage> {
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
           title: const Text("로또"),
         ),
-        body: ListView.separated(
-          itemBuilder: (BuildContext context, int index) {
-            return Padding(padding: EdgeInsets.all(12));
+        body: Center(
+          child: ListView.separated(
+            padding: const EdgeInsets.all(8),
+            itemBuilder: (BuildContext context, int index) {
+              return SizedBox(
+                child: Text(
+                  listPickedNumbers[index].toString(),
+                  style: const TextStyle(color: Colors.red),
+                ),
+              );
+            },
+            separatorBuilder: (BuildContext context, int index) {
+              return Divider(color: Colors.grey, thickness: 0.5);
+            },
+            itemCount: listPickedNumbers.length,
+          ),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            _createLottoryNumbers();
           },
-          separatorBuilder: (BuildContext context, int index) {
-            return Divider(color: Colors.grey, thickness: 0.5);
-          },
-          itemCount: pickedNumbers.length,
+          child: const Icon(Icons.add),
         ),
       ),
     );
