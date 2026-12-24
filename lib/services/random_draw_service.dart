@@ -23,6 +23,6 @@ List<int> randomDraw(
     pool[pickIndex] = temp;
   }
 
-  final List<int> pickedNumbers = pool.sublist(0, count);
+  final List<int> pickedNumbers = pool.sublist(0, count)..sort();
   return pickedNumbers;
 }

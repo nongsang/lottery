@@ -4,6 +4,8 @@ import 'package:lottery/services/random_draw_service.dart';
 
 import 'dart:math';
 
+import 'package:lottery/widgets/lotto_ball.dart';
+
 class LottoPage extends StatefulWidget {
   const LottoPage({super.key});
 
@@ -47,36 +49,12 @@ class _LottoPageState extends State<LottoPage> {
               return Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(
-                    width: 30,
-                    height: 30,
-                    child: SvgPicture.asset(svgsPaths[0]),
-                  ),
-                  SizedBox(
-                    width: 30,
-                    height: 30,
-                    child: SvgPicture.asset(svgsPaths[1]),
-                  ),
-                  SizedBox(
-                    width: 30,
-                    height: 30,
-                    child: SvgPicture.asset(svgsPaths[2]),
-                  ),
-                  SizedBox(
-                    width: 30,
-                    height: 30,
-                    child: SvgPicture.asset(svgsPaths[3]),
-                  ),
-                  SizedBox(
-                    width: 30,
-                    height: 30,
-                    child: SvgPicture.asset(svgsPaths[4]),
-                  ),
-                  SizedBox(
-                    width: 30,
-                    height: 30,
-                    child: SvgPicture.asset(svgsPaths[5]),
-                  ),
+                  LottoBall(assetsSvgsPath: svgsPaths[0]),
+                  LottoBall(assetsSvgsPath: svgsPaths[1]),
+                  LottoBall(assetsSvgsPath: svgsPaths[2]),
+                  LottoBall(assetsSvgsPath: svgsPaths[3]),
+                  LottoBall(assetsSvgsPath: svgsPaths[4]),
+                  LottoBall(assetsSvgsPath: svgsPaths[5]),
                 ],
               );
             },
