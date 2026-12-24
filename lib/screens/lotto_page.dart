@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottery/services/random_draw_service.dart';
 
 import 'dart:math';
@@ -13,6 +14,9 @@ class LottoPage extends StatefulWidget {
 class _LottoPageState extends State<LottoPage> {
   List<List<int>> listPickedNumbers = [];
   final Random random = Random();
+
+  final String _assetsPath = "assets/";
+  final String _assetsSvgsPath = "svgs/";
 
   void _createLottoryNumbers() {
     setState(() {
@@ -32,11 +36,48 @@ class _LottoPageState extends State<LottoPage> {
           child: ListView.separated(
             padding: const EdgeInsets.all(8),
             itemBuilder: (BuildContext context, int index) {
-              return SizedBox(
-                child: Text(
-                  listPickedNumbers[index].toString(),
-                  style: const TextStyle(color: Colors.red),
-                ),
+              List<String> svgsPaths = [
+                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][0]}.svg",
+                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][1]}.svg",
+                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][2]}.svg",
+                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][3]}.svg",
+                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][4]}.svg",
+                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][5]}.svg",
+              ];
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: 30,
+                    height: 30,
+                    child: SvgPicture.asset(svgsPaths[0]),
+                  ),
+                  SizedBox(
+                    width: 30,
+                    height: 30,
+                    child: SvgPicture.asset(svgsPaths[1]),
+                  ),
+                  SizedBox(
+                    width: 30,
+                    height: 30,
+                    child: SvgPicture.asset(svgsPaths[2]),
+                  ),
+                  SizedBox(
+                    width: 30,
+                    height: 30,
+                    child: SvgPicture.asset(svgsPaths[3]),
+                  ),
+                  SizedBox(
+                    width: 30,
+                    height: 30,
+                    child: SvgPicture.asset(svgsPaths[4]),
+                  ),
+                  SizedBox(
+                    width: 30,
+                    height: 30,
+                    child: SvgPicture.asset(svgsPaths[5]),
+                  ),
+                ],
               );
             },
             separatorBuilder: (BuildContext context, int index) {

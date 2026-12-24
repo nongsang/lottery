@@ -15,7 +15,7 @@ List<int> randomDraw(
   // 부분 피셔-예이츠 셔플
   final List<int> pool = List<int>.generate(total, (index) => index + 1);
 
-  for (int i = 0; i < 6; ++i) {
+  for (int i = 0; i < count; ++i) {
     final pickIndex = i + random.nextInt(total - i);
 
     final temp = pool[i];
@@ -23,6 +23,6 @@ List<int> randomDraw(
     pool[pickIndex] = temp;
   }
 
-  final List<int> picked = pool.sublist(0, count);
-  return picked;
+  final List<int> pickedNumbers = pool.sublist(0, count);
+  return pickedNumbers;
 }
