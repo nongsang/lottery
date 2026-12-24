@@ -3,7 +3,7 @@ import 'dart:math';
 List<int> randomDraw(
   Random random, {
   int min = 1,
-  int max = 46,
+  int max = 45,
   int count = 6,
 }) {
   final int total = max - min + 1;

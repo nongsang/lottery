@@ -16,7 +16,7 @@ class _LottoPageState extends State<LottoPage> {
 
   void _createLottoryNumbers() {
     setState(() {
-      listPickedNumbers.add(randomDraw(random, min: 1, max: 46, count: 6));
+      listPickedNumbers.add(randomDraw(random, min: 1, max: 45, count: 6));
     });
   }
 
