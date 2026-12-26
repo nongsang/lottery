@@ -37,6 +37,7 @@ dependencies:
   flutter_animate_plus: ^5.1.0
   flutter_svg: ^2.6.0
   lottie: ^3.8.2
+  fluttertoast: ^10.0.3
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +65,7 @@ flutter:
   assets:
     - assets/images/
     - assets/svgs/
+    - assets/lotties/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

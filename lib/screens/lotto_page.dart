@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:lottery/services/random_draw_service.dart';
+import 'package:lottery/widgets/lotto_ball.dart';
+import 'package:lottie/lottie.dart';
 
 import 'dart:math';
-
-import 'package:lottery/widgets/lotto_ball.dart';
 
 class LottoPage extends StatefulWidget {
   const LottoPage({super.key});
@@ -18,8 +19,19 @@ class _LottoPageState extends State<LottoPage> {
 
   final String _assetsPath = "assets/";
   final String _assetsSvgsPath = "svgs/";
+  final String _assetsLottiesPath = "lotties/";
 
   void _createLottoryNumbers() {
+    if (listPickedNumbers.length >= 15) {
+      Fluttertoast.showToast(
+        msg: "15번 까지만 생성 가능합니다.",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: Colors.black,
+        textColor: Colors.white,
+      );
+    }
+
     setState(() {
       listPickedNumbers.add(randomDraw(random, min: 1, max: 45, count: 6));
     });
