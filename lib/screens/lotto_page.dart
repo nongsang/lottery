@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:lottery/services/random_draw_service.dart';
 
 import 'dart:math';
@@ -23,6 +23,16 @@ class _LottoPageState extends State<LottoPage> {
   final String _assetsLottiesPath = "lotties/";
 
   void _createLottoryNumbers() {
+    if (listPickedNumbers.length >= 15) {
+      Fluttertoast.showToast(
+        msg: "15번 까지만 생성 가능합니다.",
+        toastLength: Toast.LENGTH_SHORT,
+        gravity: ToastGravity.BOTTOM,
+        backgroundColor: Colors.black,
+        textColor: Colors.white,
+      );
+    }
+
     setState(() {
       listPickedNumbers.add(randomDraw(random, min: 1, max: 45, count: 6));
     });
@@ -43,33 +53,35 @@ class _LottoPageState extends State<LottoPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Expanded(
-                child: ListView.separated(
-                  padding: const EdgeInsets.all(8),
-                  itemBuilder: (BuildContext context, int index) {
-                    List<String> svgsPaths = [
-                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][0]}.svg",
-                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][1]}.svg",
-                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][2]}.svg",
-                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][3]}.svg",
-                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][4]}.svg",
-                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][5]}.svg",
-                    ];
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        LottoBall(assetsSvgsPath: svgsPaths[0]),
-                        LottoBall(assetsSvgsPath: svgsPaths[1]),
-                        LottoBall(assetsSvgsPath: svgsPaths[2]),
-                        LottoBall(assetsSvgsPath: svgsPaths[3]),
-                        LottoBall(assetsSvgsPath: svgsPaths[4]),
-                        LottoBall(assetsSvgsPath: svgsPaths[5]),
-                      ],
-                    );
-                  },
-                  separatorBuilder: (BuildContext context, int index) {
-                    return Divider(color: Colors.grey, thickness: 0.5);
-                  },
-                  itemCount: listPickedNumbers.length,
+                child: Scrollbar(
+                  child: ListView.separated(
+                    padding: const EdgeInsets.all(8),
+                    itemBuilder: (BuildContext context, int index) {
+                      List<String> svgsPaths = [
+                        "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][0]}.svg",
+                        "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][1]}.svg",
+                        "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][2]}.svg",
+                        "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][3]}.svg",
+                        "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][4]}.svg",
+                        "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][5]}.svg",
+                      ];
+                      return Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          LottoBall(assetsSvgsPath: svgsPaths[0]),
+                          LottoBall(assetsSvgsPath: svgsPaths[1]),
+                          LottoBall(assetsSvgsPath: svgsPaths[2]),
+                          LottoBall(assetsSvgsPath: svgsPaths[3]),
+                          LottoBall(assetsSvgsPath: svgsPaths[4]),
+                          LottoBall(assetsSvgsPath: svgsPaths[5]),
+                        ],
+                      );
+                    },
+                    separatorBuilder: (BuildContext context, int index) {
+                      return Divider(color: Colors.grey, thickness: 0.5);
+                    },
+                    itemCount: listPickedNumbers.length,
+                  ),
                 ),
               ),
               SizedBox(
