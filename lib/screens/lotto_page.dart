@@ -30,6 +30,8 @@ class _LottoPageState extends State<LottoPage> {
         backgroundColor: Colors.black,
         textColor: Colors.white,
       );
+
+      return;
     }
 
     setState(() {
@@ -50,28 +52,41 @@ class _LottoPageState extends State<LottoPage> {
           centerTitle: true,
         ),
         body: Center(
-          child: ListView.separated(
-            padding: const EdgeInsets.all(8),
-            itemBuilder: (BuildContext context, int index) {
-              // 숫자 리스트 뽑아오기
-              final List<int> listpickedNumber = listPickedNumbers[index];
+          child: Column(
+            children: [
+              Expanded(
+                child: ListView.separated(
+                  padding: const EdgeInsets.all(8),
+                  itemBuilder: (BuildContext context, int index) {
+                    // 숫자 리스트 뽑아오기
+                    final List<int> listpickedNumber = listPickedNumbers[index];
 
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  listpickedNumber.length,
-                  (i) => LottoBall(
-                    assetsSvgsPath:
-                        // 인덱스 숫자에 맞는 에셋 경로 리스트를 넣어서 위젯 생성
-                        "$_assetsPath$_assetsSvgsPath${listpickedNumber[i]}.svg",
-                  ),
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(
+                        listpickedNumber.length,
+                        (i) => LottoBall(
+                          assetsSvgsPath:
+                              // 인덱스 숫자에 맞는 에셋 경로 리스트를 넣어서 위젯 생성
+                              "$_assetsPath$_assetsSvgsPath${listpickedNumber[i]}.svg",
+                        ),
+                      ),
+                    );
+                  },
+                  separatorBuilder: (BuildContext context, int index) {
+                    return Divider(color: Colors.grey, thickness: 0.5);
+                  },
+                  itemCount: listPickedNumbers.length,
                 ),
-              );
-            },
-            separatorBuilder: (BuildContext context, int index) {
-              return Divider(color: Colors.grey, thickness: 0.5);
-            },
-            itemCount: listPickedNumbers.length,
+              ),
+              SizedBox(
+                width: 150,
+                height: 150,
+                child: Lottie.asset(
+                  "$_assetsPath${_assetsLottiesPath}cat.json",
+                ),
+              ),
+            ],
           ),
         ),
         floatingActionButton: FloatingActionButton(
