@@ -5,6 +5,7 @@ import 'package:lottery/services/random_draw_service.dart';
 import 'dart:math';
 
 import 'package:lottery/widgets/lotto_ball.dart';
+import 'package:lottie/lottie.dart';
 
 class LottoPage extends StatefulWidget {
   const LottoPage({super.key});
@@ -19,6 +20,7 @@ class _LottoPageState extends State<LottoPage> {
 
   final String _assetsPath = "assets/";
   final String _assetsSvgsPath = "svgs/";
+  final String _assetsLottiesPath = "lotties/";
 
   void _createLottoryNumbers() {
     setState(() {
@@ -33,35 +35,51 @@ class _LottoPageState extends State<LottoPage> {
         appBar: AppBar(
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
           title: const Text("로또"),
+          centerTitle: true,
         ),
         body: Center(
-          child: ListView.separated(
-            padding: const EdgeInsets.all(8),
-            itemBuilder: (BuildContext context, int index) {
-              List<String> svgsPaths = [
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][0]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][1]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][2]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][3]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][4]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][5]}.svg",
-              ];
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  LottoBall(assetsSvgsPath: svgsPaths[0]),
-                  LottoBall(assetsSvgsPath: svgsPaths[1]),
-                  LottoBall(assetsSvgsPath: svgsPaths[2]),
-                  LottoBall(assetsSvgsPath: svgsPaths[3]),
-                  LottoBall(assetsSvgsPath: svgsPaths[4]),
-                  LottoBall(assetsSvgsPath: svgsPaths[5]),
-                ],
-              );
-            },
-            separatorBuilder: (BuildContext context, int index) {
-              return Divider(color: Colors.grey, thickness: 0.5);
-            },
-            itemCount: listPickedNumbers.length,
+          child: Column(
+            // Center의 제약은 Column만
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Expanded(
+                child: ListView.separated(
+                  padding: const EdgeInsets.all(8),
+                  itemBuilder: (BuildContext context, int index) {
+                    List<String> svgsPaths = [
+                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][0]}.svg",
+                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][1]}.svg",
+                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][2]}.svg",
+                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][3]}.svg",
+                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][4]}.svg",
+                      "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][5]}.svg",
+                    ];
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        LottoBall(assetsSvgsPath: svgsPaths[0]),
+                        LottoBall(assetsSvgsPath: svgsPaths[1]),
+                        LottoBall(assetsSvgsPath: svgsPaths[2]),
+                        LottoBall(assetsSvgsPath: svgsPaths[3]),
+                        LottoBall(assetsSvgsPath: svgsPaths[4]),
+                        LottoBall(assetsSvgsPath: svgsPaths[5]),
+                      ],
+                    );
+                  },
+                  separatorBuilder: (BuildContext context, int index) {
+                    return Divider(color: Colors.grey, thickness: 0.5);
+                  },
+                  itemCount: listPickedNumbers.length,
+                ),
+              ),
+              SizedBox(
+                width: 150,
+                height: 150,
+                child: Lottie.asset(
+                  "$_assetsPath${_assetsLottiesPath}cat.json",
+                ),
+              ),
+            ],
           ),
         ),
         floatingActionButton: FloatingActionButton(
