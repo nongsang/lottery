@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:lottery/services/random_draw_service.dart';
 
 import 'dart:math';
@@ -32,30 +31,29 @@ class _LottoPageState extends State<LottoPage> {
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          title: const Text("로또"),
+          title: const Text(
+            "로또",
+            style: TextStyle(fontFamily: "HiMelody", fontSize: 35),
+          ),
+          centerTitle: true,
         ),
         body: Center(
           child: ListView.separated(
             padding: const EdgeInsets.all(8),
             itemBuilder: (BuildContext context, int index) {
-              List<String> svgsPaths = [
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][0]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][1]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][2]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][3]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][4]}.svg",
-                "$_assetsPath$_assetsSvgsPath${listPickedNumbers[index][5]}.svg",
-              ];
+              // 숫자 리스트 뽑아오기
+              final List<int> listpickedNumber = listPickedNumbers[index];
+
               return Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  LottoBall(assetsSvgsPath: svgsPaths[0]),
-                  LottoBall(assetsSvgsPath: svgsPaths[1]),
-                  LottoBall(assetsSvgsPath: svgsPaths[2]),
-                  LottoBall(assetsSvgsPath: svgsPaths[3]),
-                  LottoBall(assetsSvgsPath: svgsPaths[4]),
-                  LottoBall(assetsSvgsPath: svgsPaths[5]),
-                ],
+                children: List.generate(
+                  listpickedNumber.length,
+                  (i) => LottoBall(
+                    assetsSvgsPath:
+                        // 인덱스 숫자에 맞는 에셋 경로 리스트를 넣어서 위젯 생성
+                        "$_assetsPath$_assetsSvgsPath${listpickedNumber[i]}.svg",
+                  ),
+                ),
               );
             },
             separatorBuilder: (BuildContext context, int index) {
