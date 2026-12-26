@@ -58,18 +58,36 @@ class _LottoPageState extends State<LottoPage> {
                 child: ListView.separated(
                   padding: const EdgeInsets.all(8),
                   itemBuilder: (BuildContext context, int index) {
+                    final int currIndex = index + 1;
+
                     // 숫자 리스트 뽑아오기
                     final List<int> listpickedNumber = listPickedNumbers[index];
 
-                    return Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(
-                        listpickedNumber.length,
-                        (i) => LottoBall(
-                          assetsSvgsPath:
-                              // 인덱스 숫자에 맞는 에셋 경로 리스트를 넣어서 위젯 생성
-                              "$_assetsPath$_assetsSvgsPath${listpickedNumber[i]}.svg",
+                    return ListTile(
+                      title: Center(
+                        child: Text(
+                          "$currIndex번째 추첨 번호",
+                          style: TextStyle(
+                            fontFamily: "NanumGothic",
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
+                      ),
+                      subtitle: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(
+                          listpickedNumber.length,
+                          (i) => LottoBall(
+                            assetsSvgsPath:
+                                // 인덱스 숫자에 맞는 에셋 경로 리스트를 넣어서 위젯 생성
+                                "$_assetsPath$_assetsSvgsPath${listpickedNumber[i]}.svg",
+                          ),
+                        ),
+                      ),
+                      trailing: IconButton(
+                        onPressed: () {},
+                        icon: Icon(Icons.summarize_outlined, size: 30),
                       ),
                     );
                   },
