@@ -136,11 +136,32 @@ class _LottoPageState extends State<LottoPage> {
             ],
           ),
         ),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            _createLottoryNumbers();
-          },
-          child: const Icon(Icons.add),
+        floatingActionButton: Stack(
+          children: [
+            Positioned(
+              right: 10,
+              bottom: 66,
+              child: FloatingActionButton(
+                onPressed: () {
+                  _createLottoryNumbers();
+                },
+                child: const Icon(Icons.add),
+              ),
+            ),
+            Positioned(
+              right: 10,
+              bottom: 6,
+              child: FloatingActionButton(
+                tooltip: "번호 삭제",
+                onPressed: () {
+                  setState(() {
+                    listPickedNumbers.clear();
+                  });
+                },
+                child: const Icon(Icons.refresh_rounded, color: Colors.white),
+              ),
+            ),
+          ],
         ),
       ),
     );
