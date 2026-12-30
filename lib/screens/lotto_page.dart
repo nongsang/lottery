@@ -139,8 +139,12 @@ class _LottoPageState extends State<LottoPage> {
         floatingActionButton: Stack(
           children: [
             Positioned(
-              right: 10,
-              bottom: 66,
+              right: MediaQuery.of(context).orientation == Orientation.portrait
+                  ? 10
+                  : 76,
+              bottom: MediaQuery.of(context).orientation == Orientation.portrait
+                  ? 66
+                  : 6,
               child: FloatingActionButton(
                 onPressed: () {
                   _createLottoryNumbers();
