@@ -64,6 +64,7 @@ class _LottoPageState extends State<LottoPage> {
                     final List<int> listpickedNumber = listPickedNumbers[index];
 
                     return ListTile(
+                      contentPadding: EdgeInsets.zero,
                       title: Center(
                         child: Text(
                           "$currIndex번째 추첨 번호",
@@ -74,14 +75,22 @@ class _LottoPageState extends State<LottoPage> {
                           ),
                         ),
                       ),
-                      subtitle: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: List.generate(
-                          listpickedNumber.length,
-                          (i) => LottoBall(
-                            assetsSvgsPath:
-                                // 인덱스 숫자에 맞는 에셋 경로 리스트를 넣어서 위젯 생성
-                                "$_assetsPath$_assetsSvgsPath${listpickedNumber[i]}.svg",
+                      subtitle: Scrollbar(
+                        trackVisibility: true,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Center(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: List.generate(
+                                listpickedNumber.length,
+                                (i) => LottoBall(
+                                  assetsSvgsPath:
+                                      // 인덱스 숫자에 맞는 에셋 경로 리스트를 넣어서 위젯 생성
+                                      "$_assetsPath$_assetsSvgsPath${listpickedNumber[i]}.svg",
+                                ),
+                              ),
+                            ),
                           ),
                         ),
                       ),
