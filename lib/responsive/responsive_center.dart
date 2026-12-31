@@ -15,8 +15,8 @@ class ResponsiveCenter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: SizedBox(
-        width: _maxContentWidth,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: _maxContentWidth),
         child: Padding(padding: _padding, child: _child),
       ),
     );
