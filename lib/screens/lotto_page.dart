@@ -146,6 +146,7 @@ class _LottoPageState extends State<LottoPage> {
                   ? 66
                   : 6,
               child: FloatingActionButton(
+                heroTag: "button1",
                 onPressed: () {
                   _createLottoryNumbers();
                 },
@@ -156,6 +157,7 @@ class _LottoPageState extends State<LottoPage> {
               right: 10,
               bottom: 6,
               child: FloatingActionButton(
+                heroTag: "button2",
                 tooltip: "번호 삭제",
                 onPressed: () {
                   setState(() {

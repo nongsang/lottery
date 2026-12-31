@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate_plus/flutter_animate.dart';
-import 'package:lottery/screens/lotto_page.dart';
+import 'package:lottery/layout_lotto.dart';
 import 'package:lottery/widgets/my_container.dart';
 import 'package:lottery/widgets/my_text_field.dart';
 
@@ -98,7 +98,9 @@ class _LoginPageState extends State<LoginPage> {
                       // 로또 페이지 이동
                       Navigator.push(
                         context,
-                        MaterialPageRoute(builder: (context) => LottoPage()),
+                        MaterialPageRoute(
+                          builder: (context) => const LayoutLotto(),
+                        ),
                       );
                       // 이메일이 다르면
                     } else if (_emailController.text != 'email@email.com' &&
